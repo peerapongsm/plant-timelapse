@@ -52,7 +52,8 @@ export default function Home() {
             disabled={i > maxReachedIndex}
             onClick={() => setPhase(s.phase)}
           >
-            {s.label}
+            <GrowthIcon phase={s.phase} />
+            <span>{s.label}</span>
           </button>
         ))}
       </nav>
@@ -101,6 +102,59 @@ export default function Home() {
 
 function allAligned(photos: Photo[], alignment: AlignmentMap): boolean {
   return photos.length > 0 && photos.every((p) => alignment[p.id]);
+}
+
+function GrowthIcon({ phase }: { phase: Phase }) {
+  const common = {
+    className: "step-icon",
+    viewBox: "0 0 24 24",
+    width: 18,
+    height: 18,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.6,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  switch (phase) {
+    case "import":
+      // seed
+      return (
+        <svg {...common}>
+          <ellipse cx="12" cy="13" rx="5" ry="7" />
+          <path d="M8 9c1.2 1 2.6 1 4 0" strokeWidth="1.1" />
+        </svg>
+      );
+    case "align":
+      // sprout — one curled leaf
+      return (
+        <svg {...common}>
+          <path d="M12 21V11" />
+          <path d="M12 12c0-4 3-6 6-6 0 4-2 6-6 6Z" />
+        </svg>
+      );
+    case "preview":
+      // young plant — two leaves
+      return (
+        <svg {...common}>
+          <path d="M12 21V9" />
+          <path d="M12 11c0-3.5-2.6-5.5-5.5-5.5C6.5 9 9 11 12 11Z" />
+          <path d="M12 9c0-3 2.4-5 5-5 0 3-2 5-5 5Z" />
+        </svg>
+      );
+    case "export":
+      // flower
+      return (
+        <svg {...common}>
+          <path d="M12 21v-7" />
+          <circle cx="12" cy="8.4" r="1.7" />
+          <path d="M12 8.4c0-2.2-1.6-3.6-3.4-3.6.4 2.2 1.6 3.6 3.4 3.6Z" />
+          <path d="M12 8.4c0-2.2 1.6-3.6 3.4-3.6-.4 2.2-1.6 3.6-3.4 3.6Z" />
+          <path d="M12 8.4c-2.2 0-3.6 1.6-3.6 3.4 2.2-.4 3.6-1.6 3.6-3.4Z" />
+          <path d="M12 8.4c2.2 0 3.6 1.6 3.6 3.4-2.2-.4-3.6-1.6-3.6-3.4Z" />
+        </svg>
+      );
+  }
 }
 
 function Header() {

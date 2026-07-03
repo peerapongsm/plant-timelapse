@@ -1,5 +1,22 @@
 import type { Metadata } from "next";
+import { Trirong, Mali } from "next/font/google";
 import "./globals.css";
+
+const trirong = Trirong({
+  subsets: ["latin", "thai"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-trirong",
+  display: "swap",
+});
+
+const mali = Mali({
+  subsets: ["latin", "thai"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-mali",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Plant Cam Timelapse",
@@ -9,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="th" className={`${trirong.variable} ${mali.variable}`}>
       <head>
         <script
           defer

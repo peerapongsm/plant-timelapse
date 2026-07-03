@@ -25,7 +25,7 @@ function drawMarker(ctx: CanvasRenderingContext2D, p: Point, label: string, colo
   ctx.globalAlpha = 0.85;
   ctx.fill();
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = "#ffffff";
+  ctx.strokeStyle = "#2f4a35";
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.fillStyle = "#ffffff";
@@ -62,7 +62,7 @@ export function AlignPhotoCanvas({ photo, overlayPhoto, overlayPoints, points, o
     canvas.width = BOX_WIDTH;
     canvas.height = BOX_HEIGHT;
     ctx.clearRect(0, 0, BOX_WIDTH, BOX_HEIGHT);
-    ctx.fillStyle = "#060a07";
+    ctx.fillStyle = "#eef3f2";
     ctx.fillRect(0, 0, BOX_WIDTH, BOX_HEIGHT);
 
     // current photo (fully opaque) — this is what the user clicks on
