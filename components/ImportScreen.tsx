@@ -137,7 +137,7 @@ export function ImportScreen({ photos, onPhotosChange, onContinue }: Props) {
       )}
 
       {photos.length > 0 && (
-        <>
+        <div className="import-strip">
           <p className="align-hint">
             {photos.length} รูป · เรียงตามวันที่ถ่าย (ลากสลับตำแหน่งได้) · รูปแรก = รูปอ้างอิงหลัก
           </p>
@@ -164,7 +164,7 @@ export function ImportScreen({ photos, onPhotosChange, onContinue }: Props) {
               </div>
             ))}
           </div>
-        </>
+        </div>
       )}
 
       <div className="align-actions">

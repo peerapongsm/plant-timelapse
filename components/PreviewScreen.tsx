@@ -85,51 +85,53 @@ export function PreviewScreen({
 
   return (
     <section className="preview-screen">
-      <div className="preview-canvas-wrap">
-        <canvas ref={canvasRef} />
-      </div>
-
-      <div className="preview-controls">
-        <div className="preview-scrub">
-          <input
-            type="range"
-            min={0}
-            max={photos.length - 1}
-            value={frameIndex}
-            onChange={(e) => {
-              setIsPlaying(false);
-              setFrameIndex(Number(e.target.value));
-            }}
-          />
+      <div className="preview-layout">
+        <div className="preview-canvas-wrap">
+          <canvas ref={canvasRef} />
         </div>
 
-        <div className="preview-toolbar">
-          <button type="button" className="btn btn-outline" onClick={() => setIsPlaying((p) => !p)}>
-            {isPlaying ? "⏸ หยุด" : "▶ เล่น"}
-          </button>
-
-          <div className="fps-group">
-            {FPS_OPTIONS.map((f) => (
-              <button key={f} type="button" aria-pressed={fps === f} onClick={() => onFpsChange(f)}>
-                {f} fps
-              </button>
-            ))}
+        <div className="preview-controls">
+          <div className="preview-scrub">
+            <input
+              type="range"
+              min={0}
+              max={photos.length - 1}
+              value={frameIndex}
+              onChange={(e) => {
+                setIsPlaying(false);
+                setFrameIndex(Number(e.target.value));
+              }}
+            />
           </div>
 
-          <label className="toggle-row">
-            <input
-              type="checkbox"
-              checked={showDateStamp}
-              onChange={(e) => onShowDateStampChange(e.target.checked)}
-            />
-            ประทับวันที่มุมภาพ
-          </label>
-        </div>
+          <div className="preview-toolbar">
+            <button type="button" className="btn btn-outline" onClick={() => setIsPlaying((p) => !p)}>
+              {isPlaying ? "⏸ หยุด" : "▶ เล่น"}
+            </button>
 
-        <p className="align-hint">
-          เฟรมที่ {frameIndex + 1}/{photos.length} · ความละเอียด {Math.round(frames.cropRect.width)}×
-          {Math.round(frames.cropRect.height)}px
-        </p>
+            <div className="fps-group">
+              {FPS_OPTIONS.map((f) => (
+                <button key={f} type="button" aria-pressed={fps === f} onClick={() => onFpsChange(f)}>
+                  {f} fps
+                </button>
+              ))}
+            </div>
+
+            <label className="toggle-row">
+              <input
+                type="checkbox"
+                checked={showDateStamp}
+                onChange={(e) => onShowDateStampChange(e.target.checked)}
+              />
+              ประทับวันที่มุมภาพ
+            </label>
+          </div>
+
+          <p className="align-hint">
+            เฟรมที่ {frameIndex + 1}/{photos.length} · ความละเอียด {Math.round(frames.cropRect.width)}×
+            {Math.round(frames.cropRect.height)}px
+          </p>
+        </div>
       </div>
 
       <div className="align-actions">
